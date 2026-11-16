@@ -397,10 +397,10 @@ public class XmlReader implements XmlStream, AutoCloseable {
 				// find start of next tag or CDATA block or end of CDATA block
 				int i = 0;
 				if (!cdataParsing) {
-					while (readAt(i) != '<' && i < len) i++;
+					while (readAt(i) != '<' && i < len - p) i++;
 				} else {
 					// make sure to read 2 more characters than len, to prevent a cut of end sequence from being interpreted as text
-					while (!readN(i + 3).endsWith("]]>") && i < len) i++;
+					while (!readN(i + 3).endsWith("]]>") && i < len - p) i++;
 				}
 				
 				// copy text up to that to fill up char buffer

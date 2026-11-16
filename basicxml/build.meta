@@ -5,7 +5,7 @@ import de.m_marvin.metabuild.maven.types.Repository.Credentials;
 
 public class Buildfile extends JavaBuildScript {
 	
-	String version = "1.2.4";
+	String version = "1.2.5";
 	
 	@Override
 	public void init() {
@@ -37,6 +37,8 @@ public class Buildfile extends JavaBuildScript {
 		super.publishing();
 		
 		publishMavenLocal.coordinates("de.m_marvin.basicxml:basicxml:" + version);
+		publishMavenLocal.repositories.clear();
+		publishMavenLocal.repository(new Repository("In-Dev", "http://fileserver.lan:1080"));
 		
 		publishMaven.coordinates("de.m_marvin.basicxml:basicxml:" + version);
 		publishMaven.repository(new Repository(
