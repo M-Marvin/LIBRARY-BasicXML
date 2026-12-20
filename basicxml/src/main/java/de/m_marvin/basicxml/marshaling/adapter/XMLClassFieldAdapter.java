@@ -1,6 +1,7 @@
 package de.m_marvin.basicxml.marshaling.adapter;
 
 import de.m_marvin.basicxml.XmlException;
+import de.m_marvin.basicxml.marshaling.internal.XmlClassField;
 
 /**
  * An type adapter for converting between class field data type and XML data, there exist two versions of this interface, this one is only the super type of both
@@ -9,8 +10,20 @@ import de.m_marvin.basicxml.XmlException;
  */
 public interface XmlClassFieldAdapter<V, P> {
 
-	public V adaptType(String str, P parentObject) throws XmlException;
+	default public V adaptType(String str, P parentObject, XmlClassField<V, P> field) throws XmlException {
+		return adaptType(str, parentObject);
+	}
+
+	default public V adaptType(String str, P parentObject) throws XmlException {
+		throw new UnsupportedOperationException("unmarshaling not supported");
+	}
 	
-	public String typeString(V value);
+	default public String typeString(V value, XmlClassField<V, ?> field) throws XmlException {
+		return typeString(value);
+	}
+	
+	default public String typeString(V value) throws XmlException {
+		throw new UnsupportedOperationException("marshaling not supported");
+	}
 	
 }

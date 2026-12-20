@@ -84,13 +84,13 @@ public class XmlUnmarshaler {
 			P parentObject = attributeField.parentType() == null ? null : 
 				(P) findTopMost(objectStack, attributeField.parentType()::isInstance);
 			try {
-				value = attributeField.adapter().adaptType(valueStr, parentObject);
+				value = attributeField.adapter().adaptType(valueStr, parentObject, attributeField);
 			} catch (XmlException e) {
 				throw new XmlMarshalingException(xmlStream, "error while invoking type adapter: " + attributeField.field(), e);
 			} catch (ClassCastException e) {
 				// if this happens, it indicates that the adapters parent object-type type-argument was probably set to some arbitrary value because the parent argument is not required.
 				try {
-					value = attributeField.adapter().adaptType(valueStr, null);
+					value = attributeField.adapter().adaptType(valueStr, null, attributeField);
 				} catch (XmlException e1) {
 					throw new XmlMarshalingException(xmlStream, "error while invoking type adapter: " + attributeField.field(), e1);
 				}

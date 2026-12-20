@@ -84,7 +84,7 @@ public class XmlMarshaler {
 			for (T elementValue : value) {
 				if (elementValue == null) continue;
 				String elementValueStr = xmlField.adapter() != null ? 
-						xmlField.adapter().typeString(elementValue) : 
+						xmlField.adapter().typeString(elementValue, xmlField) : 
 						XmlClassField.primitiveString(xmlField.type(), elementValue);
 				
 				// write element text data
@@ -137,7 +137,7 @@ public class XmlMarshaler {
 			if (value[0] == null) continue;
 			String attributeValue;
 			if (attributeField.adapter() != null)
-				attributeValue = attributeField.adapter().typeString(value[0]);
+				attributeValue = attributeField.adapter().typeString(value[0], attributeField);
 			else if (attributeField.isPrimitive())
 				attributeValue = XmlClassField.primitiveString(attributeField.type(), value[0]);
 			else
@@ -155,7 +155,7 @@ public class XmlMarshaler {
 			V[] value = textField.query(xmlObject, null);
 			if (value.length > 0) {
 				if (textField.adapter() != null) {
-					textData = textField.adapter().typeString(value[0]);
+					textData = textField.adapter().typeString(value[0], textField);
 				} else if (textField.isPrimitive()) {
 					textData = XmlClassField.primitiveString(textField.type(), value[0]);
 				} else {
