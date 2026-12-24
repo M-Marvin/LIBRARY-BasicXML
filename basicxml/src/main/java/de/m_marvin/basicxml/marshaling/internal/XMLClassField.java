@@ -82,7 +82,15 @@ public record XmlClassField<V, P>(
 			break;
 		}
 		
-		boolean isPrimitive = dataType.isPrimitive() || dataType == String.class || dataType.isEnum();
+		boolean isPrimitive = dataType.isPrimitive() || 
+				dataType == Boolean.class || 
+				dataType == Byte.class ||
+				dataType == Integer.class ||
+				dataType == Long.class ||
+				dataType == Float.class ||
+				dataType == Double.class ||
+				dataType == String.class || 
+				dataType.isEnum();
 		
 		XmlClassFieldAdapter<V, P> adapter = null;
 		Class<P> parentType = (Class<P>) type.getEnclosingClass();
