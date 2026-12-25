@@ -85,6 +85,7 @@ public record XmlClassField<V, P>(
 		boolean isPrimitive = dataType.isPrimitive() || 
 				dataType == Boolean.class || 
 				dataType == Byte.class ||
+				dataType == Short.class ||
 				dataType == Integer.class ||
 				dataType == Long.class ||
 				dataType == Float.class ||
